@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мій сайт</title>
+  <meta name="description" content="Мій перший сайт: трохи про мене, мої проєкти та контакти.">
+
+  <!-- Іконка на вкладці браузера (емодзі, без окремого файлу) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌻</text></svg>">
+
+  <!-- Шрифт Manrope з Google Fonts (підтримує кирилицю) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+
+  <!-- Стилі сайту -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Шапка з меню ===== -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#" class="logo">🌻 Мій сайт</a>
+
+      <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button>
+
+      <nav class="nav" id="menu">
+        <a href="#about">Про мене</a>
+        <a href="#projects">Що я роблю</a>
+        <a href="#contact">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== Головний блок ===== -->
+    <section class="hero">
+      <div class="container">
+        <p class="hero__label">👋 Ласкаво просимо</p>
+        <h1>Це мій перший сайт</h1>
+        <p class="hero__text">Тут з’явиться розповідь про мене, мої проєкти та ідеї. Поки що це заготовка — кожен рядок можна замінити своїм текстом.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="button">Зв’язатися зі мною</a>
+          <a href="#about" class="button button--ghost">Дізнатися більше</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Про мене ===== -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2>Про мене</h2>
+        <p class="section__lead">Напишіть тут кілька речень про себе: хто ви, чим займаєтеся і навіщо створили цей сайт.</p>
+        <p class="section__lead">Підказка: цей текст лежить у файлі <code>index.html</code>, у розділі з коментарем «Про мене».</p>
+      </div>
+    </section>
+
+    <!-- ===== Що я роблю: три картки ===== -->
+    <section class="section section--alt" id="projects">
+      <div class="container">
+        <h2>Що я роблю</h2>
+        <p class="section__lead">Три картки нижче — лише приклад: змініть їх, видаліть зайві або додайте нові.</p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card__icon">💡</div>
+            <h3>Ідеї</h3>
+            <p>Що вас надихає і над чим вам цікаво думати.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon">🛠️</div>
+            <h3>Проєкти</h3>
+            <p>Що ви вже зробили або робите просто зараз.</p>
+          </article>
+
+          <article class="card">
+            <div class="card__icon">🚀</div>
+            <h3>Плани</h3>
+            <p>Куди рухаєтеся далі й чого хочете досягти.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Контакти ===== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <h2>Контакти</h2>
+        <p class="section__lead">Хочете поспілкуватися чи запропонувати співпрацю? Напишіть мені.</p>
+
+        <!-- Замініть адресу й посилання на свої -->
+        <ul class="contacts">
+          <li><a href="mailto:you@example.com">✉️ you@example.com</a></li>
+          <li><a href="https://t.me/" target="_blank" rel="noopener">💬 Telegram</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== Підвал ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Мій сайт</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

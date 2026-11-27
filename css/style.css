@@ -1,0 +1,381 @@
+/* =========================================================
+   Стилі сайту.
+   Кольори й шрифти зібрані у змінних нижче: змініть їх —
+   і вигляд оновиться на всьому сайті.
+   ========================================================= */
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f4f6fb;
+  --color-header: rgba(255, 255, 255, 0.85);
+  --color-text: #1c2333;
+  --color-muted: #5b6478;
+  --color-accent: #2457d6;
+  --color-accent-hover: #1b45ad;
+  --color-on-accent: #ffffff;
+  --color-border: #e3e7f0;
+  --glow-yellow: rgba(255, 210, 63, 0.35);
+  --glow-blue: rgba(36, 87, 214, 0.14);
+  --shadow: 0 6px 24px rgba(28, 35, 51, 0.08);
+
+  --font-main: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 16px;
+  --container: 1100px;
+  --header-height: 64px;
+}
+
+/* Темна тема вмикається сама, якщо вона увімкнена в системі */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0f1420;
+    --color-bg-alt: #151c2b;
+    --color-header: rgba(15, 20, 32, 0.85);
+    --color-text: #e8ecf5;
+    --color-muted: #a3adc2;
+    --color-accent: #6d97ff;
+    --color-accent-hover: #93b2ff;
+    --color-on-accent: #0f1420;
+    --color-border: #263048;
+    --glow-yellow: rgba(255, 210, 63, 0.1);
+    --glow-blue: rgba(109, 151, 255, 0.16);
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* ===== Базові стилі ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 0.5em;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--color-accent);
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+code {
+  padding: 2px 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Щоб заголовки розділів не ховалися під закріпленою шапкою */
+section[id] {
+  scroll-margin-top: var(--header-height);
+}
+
+/* ===== Шапка ===== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-header);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+}
+
+.nav a {
+  font-weight: 600;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--color-accent);
+}
+
+/* Кнопка меню видима лише на телефонах (див. кінець файлу) */
+.menu-toggle {
+  display: none;
+  padding: 6px 12px;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ===== Головний блок ===== */
+
+.hero {
+  padding: 112px 0 96px;
+  background:
+    radial-gradient(circle at 85% 15%, var(--glow-yellow), transparent 45%),
+    radial-gradient(circle at 5% 95%, var(--glow-blue), transparent 50%);
+}
+
+.hero__label {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 6px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.hero__text {
+  max-width: 620px;
+  margin-bottom: 36px;
+  font-size: 1.2rem;
+  color: var(--color-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== Кнопки ===== */
+
+.button {
+  display: inline-block;
+  padding: 14px 28px;
+  font-weight: 700;
+  color: var(--color-on-accent);
+  text-decoration: none;
+  background: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.button:hover {
+  color: var(--color-on-accent);
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+}
+
+.button--ghost {
+  color: var(--color-text);
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+.button--ghost:hover {
+  color: var(--color-text);
+  background: var(--color-bg-alt);
+}
+
+/* ===== Розділи ===== */
+
+.section {
+  padding: 88px 0;
+}
+
+.section--alt {
+  background: var(--color-bg-alt);
+}
+
+.section__lead {
+  max-width: 680px;
+  font-size: 1.1rem;
+  color: var(--color-muted);
+}
+
+/* ===== Картки ===== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.card {
+  padding: 28px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card__icon {
+  margin-bottom: 16px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* ===== Контакти ===== */
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.contacts a:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ===== Підвал ===== */
+
+.footer {
+  padding: 32px 0;
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* =========================================================
+   Телефони: екрани вужчі за 700px
+   ========================================================= */
+
+@media (max-width: 700px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .nav.is-open {
+    display: flex;
+  }
+
+  .nav a {
+    padding: 12px 0;
+  }
+
+  .hero {
+    padding: 72px 0 64px;
+  }
+
+  .section {
+    padding: 64px 0;
+  }
+}
