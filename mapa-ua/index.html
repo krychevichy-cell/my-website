@@ -1,0 +1,110 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Карта платних водойм України: локальна чернетка</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<style>
+:root{--red:#cf1118;--dark:#1d1b1b;--grey:#8a8583;--bn:#e0661f;--occ:#7a3b8f;--line:#d5dbe3}
+*{box-sizing:border-box}body{font:16px/1.5 system-ui,sans-serif;margin:0;color:#1b2430;background:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:1rem}
+h1{margin:.2rem 0 .4rem;font-size:1.7rem}.lead{color:#5b6773;margin:0 0 .8rem;max-width:62em}
+.draft{background:#fff6e5;border:1px solid #f0c36d;border-radius:8px;padding:.5rem .8rem;margin:.6rem 0;font-size:.92rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.6rem 0}
+.bar select,.bar input[type=search]{font:inherit;padding:.45rem .6rem;border:1px solid #b9c2cc;border-radius:8px;min-width:12rem}
+.bar input[type=search]{flex:1;min-width:14rem}
+.leg{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.4rem 0 .6rem;font-size:.92rem}
+.leg label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #888;display:inline-block}
+#map{height:540px;border:1px solid var(--line);border-radius:10px;background:#e8ecef}
+.cnt{margin:.5rem 0;color:#5b6773}
+#list{list-style:none;padding:0;margin:0}
+#list li{border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;margin:.6rem 0}
+#list li.sel{border-color:var(--dark);box-shadow:0 0 0 2px #1d1b1b33}
+#list li.k-b{border-color:var(--bn);background:#fff6ef}#list li.k-o{background:#f3f0f5;border-color:#b79fc3}
+.nm{font-weight:650;font-size:1.05rem}.pl{color:#5b6773;font-size:.92rem}
+.tag{display:inline-block;font-size:.78rem;border-radius:99px;padding:.05rem .55rem;margin-left:.4rem;color:#fff;vertical-align:middle}
+.tag.d{background:var(--dark)}.tag.b{background:var(--bn)}.tag.g{background:var(--grey)}.tag.o{background:var(--occ)}
+.fr{color:#8a4b00;font-size:.88rem;margin:.3rem 0 0}.muted{color:#6b7580;font-size:.92rem;margin:.3rem 0 0}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem;font-size:.92rem}
+.row button,.more{font:inherit;border:1px solid #b9c2cc;background:#fff;border-radius:8px;padding:.25rem .7rem;cursor:pointer}
+.more{display:block;margin:1rem auto}
+details{margin-top:.5rem}summary{cursor:pointer;color:#1b2430;font-weight:600}
+details ul{padding-left:1.1rem}details i{color:#5b6773}
+.leaflet-popup-content{font:14px/1.45 system-ui,sans-serif}.leaflet-popup-content a{color:#0b5cad}
+@media(max-width:600px){#map{height:420px}h1{font-size:1.4rem}}
+.src{font-size:.85rem;color:#5b6773;margin-top:1.2rem}
+</style></head><body><div class="wrap">
+<h1>Карта платних водойм України</h1>
+<p class="lead">Платні водойми з власних сайтів господарств. Чорний маркер: водойма з умовами й цінами з її сайту. Сірий: водойма є, даних ще немає. Фіолетовий: тимчасово окупована територія.</p>
+<p class="draft"><b>Локальна чернетка, не опублікована.</b> Кожен факт на картці має дослівну цитату й дату читання. Усі точки приблизні (центр населеного пункту), якщо не вказано іншого. Перед публікацією потрібне рішення власника.</p>
+<div class="bar"><select id="ob" aria-label="Область"><option value="all">Уся Україна (1055)</option><option value="lviv">Львівська область (66)</option><option value="volyn">Волинська область (36)</option><option value="rivne">Рівненська область (60)</option><option value="ternopil">Тернопільська область (46)</option><option value="ifrankivsk">Івано-Франківська область (59)</option><option value="zakarpattia">Закарпатська область (60)</option><option value="chernivtsi">Чернівецька область (51)</option><option value="khmelnytskyi">Хмельницька область (60)</option><option value="kyiv">м. Київ (6)</option><option value="kyivska">Київська область (68)</option><option value="cherkasy">Черкаська область (36)</option><option value="vinnytsia">Вінницька область (33)</option><option value="poltava">Полтавська область (38)</option><option value="kirovohrad">Кіровоградська область (39)</option><option value="zhytomyr">Житомирська область (46)</option><option value="chernihiv">Чернігівська область (30)</option><option value="sumy">Сумська область (23)</option><option value="mykolaiv">Миколаївська область (31)</option><option value="odesa">Одеська область (32)</option><option value="kharkiv">Харківська область (39)</option><option value="dnipro">Дніпропетровська область (51)</option><option value="zaporizhzhia">Запорізька область (32)</option><option value="donetsk">Донецька область (25)</option><option value="luhansk">Луганська область (21)</option><option value="kherson">Херсонська область (23)</option><option value="crimea">АР Крим (34)</option><option value="sevastopol">м. Севастополь (10)</option></select>
+<input id="q" type="search" placeholder="Пошук: назва, село, область (усі слова)" aria-label="Пошук"></div>
+<div class="leg"><label><input type="checkbox" class="kf" value="b" checked><span class="dot" style="background:var(--bn)"></span>Водойма BOUNTY (<span data-c="b"></span>)</label>
+<label><input type="checkbox" class="kf" value="d" checked><span class="dot" style="background:var(--dark)"></span>З даними з сайту (<span data-c="d"></span>)</label>
+<label><input type="checkbox" class="kf" value="g" checked><span class="dot" style="background:var(--grey)"></span>Даних ще немає (<span data-c="g"></span>)</label>
+<label><input type="checkbox" class="kf" value="o" checked><span class="dot" style="background:var(--occ)"></span>Окупована територія (<span data-c="o"></span>)</label></div>
+<div id="map" role="application" aria-label="Карта водойм"><p style="padding:1rem">Завантаження карти…</p></div>
+<p class="cnt" id="cnt"></p>
+<ul id="list"></ul><button class="more" id="more" hidden></button>
+<p class="src">Підкладка карти: © учасники OpenStreetMap. Точки населених пунктів знайдено через Nominatim. Водойм без точки: <b>65</b> (є в списку, на карті немає).</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script data-data="mapa-ua-data.json?v=8a8870560f">
+(function(){
+var SRC=document.currentScript.getAttribute('data-data');
+fetch(SRC).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){var W=D.w;
+var COL={b:'#e0661f',d:'#1d1b1b',g:'#8a8583',o:'#7a3b8f'},LAB={b:'Водойма BOUNTY',d:'З даними',g:'Даних ще немає',o:'Окупована територія'};
+var $=function(i){return document.getElementById(i)},list=$('list'),more=$('more'),STEP=30,limit=STEP,sel=null,map,mk={};
+function norm(t){t=String(t||'').toLowerCase().replace(/[’ʼ'`’ʼ]/g,'').replace(/[^a-z0-9а-яіїєґё]+/g,' ');return ' '+t.trim().replace(/\s+/g,' ')+' '}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+W.forEach(function(w){w.q=norm(w.n+' '+(w.a||'')+' '+w.pl+' '+w.on)});
+document.querySelectorAll('[data-c]').forEach(function(e){e.textContent=W.filter(function(w){return w.k===e.getAttribute('data-c')}).length});
+function vis(w){var o=$('ob').value;if(o!=='all'&&w.o!==o)return false;
+ var on=[].filter.call(document.querySelectorAll('.kf'),function(c){return c.checked}).map(function(c){return c.value});if(on.indexOf(w.k)<0)return false;
+ var q=norm($('q').value).trim();if(q){var ok=true;q.split(' ').forEach(function(x){if(x&&w.q.indexOf(x)<0)ok=false});if(!ok)return false}return true}
+function li(w){var e=document.createElement('li');e.id='w-'+w.id;e.className='k-'+w.k+(sel===w.id?' sel':'');
+ var h='<div><span class="nm">'+esc(w.n)+'</span><span class="tag '+w.k+'">'+LAB[w.k]+'</span></div><div class="pl">'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+(w.la?(w.ex?'':' · точка приблизна'):' · точки на карті немає')+'</div>';
+ if(w.k==='o')h+='<p class="muted">'+esc(D.occ)+'</p>';
+ else{ if(w.k==='g')h+='<p class="muted">Власного сайту з умовами не знайдено, даних поки немає.</p>';
+  if(w.fr)h+='<p class="fr">'+esc(D.front)+'</p>';
+  if(w.c)h+='<details><summary>Умови з сайту водойми</summary>'+w.c+'</details>'}
+ if(w.la)h+='<div class="row"><button type="button" data-show="'+w.id+'">Показати на карті</button></div>';
+ e.innerHTML=h;return e}
+function render(){var v=W.filter(vis),n=0;list.innerHTML='';
+ v.forEach(function(w,i){if(i<limit||w.id===sel)list.appendChild(li(w));n++});
+ $('cnt').textContent='Показано водойм: '+v.length+' із '+W.length;
+ more.hidden=v.length<=limit;if(!more.hidden)more.textContent='Показати ще ('+(v.length-limit)+')';
+ if(map)style(v)}
+function style(v){var on={};v.forEach(function(w){on[w.id]=1});
+ Object.keys(mk).forEach(function(id){var m=mk[id],w=m.w,o=on[id];m.setStyle({fillOpacity:o?1:.12,opacity:o?1:.2,color:id===sel?'#cf1118':'#fff',weight:id===sel?3.5:2,dashArray:w.ex?null:'3 2'});if(!o&&m.isPopupOpen&&m.isPopupOpen())m.closePopup()})}
+function fit(){var v=W.filter(function(w){return vis(w)&&w.la});if(!v.length){map.setView([48.7,31.3],6);return}
+ if(v.length===1){map.setView([v[0].la,v[0].lo],10);return}map.fitBounds(L.latLngBounds(v.map(function(w){return[w.la,w.lo]})).pad(.12))}
+function pop(w){if(w.k==='o')return '<b>'+esc(w.n)+'</b><br>'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+'<br>'+esc(D.occ);
+ var s='<b>'+esc(w.n)+'</b><br>'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+'<br><i>'+LAB[w.k]+'</i>';
+ if(w.fr)s+='<br>'+esc(D.front);if(w.k==='g')s+='<br>Даних із власного сайту ще немає.';
+ if(!w.ex)s+='<br><i>Точка приблизна (центр населеного пункту)</i>';
+ s+='<br><a href="#w-'+w.id+'" data-open="'+w.id+'">Показати в списку</a>';
+ s+=' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+w.la+','+w.lo+'">Дорога</a>';return s}
+function pick(id,pan){sel=id;var w=W.filter(function(x){return x.id===id})[0];if(!w)return;
+ if(!vis(w)){$('ob').value='all';$('q').value='';document.querySelectorAll('.kf').forEach(function(c){c.checked=true})}
+ var idx=W.filter(vis).indexOf(w);if(idx>=limit)limit=idx+1;render();
+ var e=$('w-'+id);if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'});
+ if(pan&&map&&mk[id]){map.setView(mk[id].getLatLng(),Math.max(map.getZoom(),11));mk[id].openPopup()}}
+function init(){map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5,minZoom:5,maxZoom:17});
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(map);
+ map.attributionControl.setPrefix(false);map.setView([48.7,31.3],6);var seen={};
+ W.forEach(function(w){if(!w.la)return;var k=w.la+','+w.lo,n=seen[k]=(seen[k]||0)+1,la=w.la,lo=w.lo;
+  if(n>1){la+=0.0075*Math.cos(n*2.4);lo+=0.012*Math.sin(n*2.4)}
+  var m=L.circleMarker([la,lo],{radius:w.k==='g'?6:8,fillColor:COL[w.k],fillOpacity:1,color:'#fff',weight:2});m.w=w;
+  m.bindTooltip(w.n,{direction:'top',offset:[0,-8]});m.bindPopup(pop(w),{maxWidth:280});
+  m.on('click',function(){pick(w.id,false)});m.addTo(map);mk[w.id]=m});
+ fit();render()}
+function refit(){limit=STEP;render();if(map)fit()}
+$('ob').addEventListener('change',function(){sel=null;refit()});$('q').addEventListener('input',function(){refit()});
+document.querySelectorAll('.kf').forEach(function(c){c.addEventListener('change',refit)});
+more.addEventListener('click',function(){limit+=STEP;render()});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-show]');if(b){pick(b.getAttribute('data-show'),true);$('map').scrollIntoView({block:'start'});return}
+ var a=e.target.closest&&e.target.closest('[data-open]');if(a){e.preventDefault();pick(a.getAttribute('data-open'),false)}});
+render();
+if(window.L)init();else{$('map').innerHTML='<p style="padding:1rem">Не вдалося завантажити карту. Список нижче працює.</p>'}
+}).catch(function(){document.getElementById('map').innerHTML='<p style="padding:1rem">Не вдалося завантажити дані карти.</p>'});
+})();
+</script></body></html>
