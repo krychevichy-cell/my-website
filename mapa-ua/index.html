@@ -22,6 +22,9 @@ h1{margin:.2rem 0 .4rem;font-size:1.7rem}.lead{color:#5b6773;margin:0 0 .8rem;ma
 .nm{font-weight:650;font-size:1.05rem}.pl{color:#5b6773;font-size:.92rem}
 .tag{display:inline-block;font-size:.78rem;border-radius:99px;padding:.05rem .55rem;margin-left:.4rem;color:#fff;vertical-align:middle}
 .tag.d{background:var(--dark)}.tag.b{background:var(--bn)}.tag.g{background:var(--grey)}.tag.o{background:var(--occ)}
+.flt{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:center;margin:.2rem 0 .3rem;font-size:.92rem}
+.flt label{display:inline-flex;align-items:center;gap:.4rem;cursor:pointer}.flt select{font:inherit;padding:.3rem .5rem;border:1px solid #b9c2cc;border-radius:8px;max-width:100%}
+.fnote{font-size:.85rem;color:#5b6773;margin:0 0 .6rem}.ff{margin:.35rem 0 0;font-size:.94rem}.ff q{color:#5b6773;font-size:.9rem}
 .fr{color:#8a4b00;font-size:.88rem;margin:.3rem 0 0}.muted{color:#6b7580;font-size:.92rem;margin:.3rem 0 0}
 .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.4rem;font-size:.92rem}
 .row button,.more{font:inherit;border:1px solid #b9c2cc;background:#fff;border-radius:8px;padding:.25rem .7rem;cursor:pointer}
@@ -35,19 +38,23 @@ details ul{padding-left:1.1rem}details i{color:#5b6773}
 <h1>Карта платних водойм України</h1>
 <p class="lead">Платні водойми з власних сайтів господарств. Чорний маркер: водойма з умовами й цінами з її сайту. Сірий: водойма є, даних ще немає. Фіолетовий: тимчасово окупована територія.</p>
 <p class="draft"><b>Локальна чернетка, не опублікована.</b> Кожен факт на картці має дослівну цитату й дату читання. Усі точки приблизні (центр населеного пункту), якщо не вказано іншого. Перед публікацією потрібне рішення власника.</p>
-<div class="bar"><select id="ob" aria-label="Область"><option value="all">Уся Україна (1055)</option><option value="lviv">Львівська область (66)</option><option value="volyn">Волинська область (36)</option><option value="rivne">Рівненська область (60)</option><option value="ternopil">Тернопільська область (46)</option><option value="ifrankivsk">Івано-Франківська область (59)</option><option value="zakarpattia">Закарпатська область (60)</option><option value="chernivtsi">Чернівецька область (51)</option><option value="khmelnytskyi">Хмельницька область (60)</option><option value="kyiv">м. Київ (6)</option><option value="kyivska">Київська область (68)</option><option value="cherkasy">Черкаська область (36)</option><option value="vinnytsia">Вінницька область (33)</option><option value="poltava">Полтавська область (38)</option><option value="kirovohrad">Кіровоградська область (39)</option><option value="zhytomyr">Житомирська область (46)</option><option value="chernihiv">Чернігівська область (30)</option><option value="sumy">Сумська область (23)</option><option value="mykolaiv">Миколаївська область (31)</option><option value="odesa">Одеська область (32)</option><option value="kharkiv">Харківська область (39)</option><option value="dnipro">Дніпропетровська область (51)</option><option value="zaporizhzhia">Запорізька область (32)</option><option value="donetsk">Донецька область (25)</option><option value="luhansk">Луганська область (21)</option><option value="kherson">Херсонська область (23)</option><option value="crimea">АР Крим (34)</option><option value="sevastopol">м. Севастополь (10)</option></select>
+<div class="bar"><select id="ob" aria-label="Область"><option value="all">Уся Україна (2333)</option><option value="lviv">Львівська область (258)</option><option value="volyn">Волинська область (113)</option><option value="rivne">Рівненська область (159)</option><option value="ternopil">Тернопільська область (81)</option><option value="ifrankivsk">Івано-Франківська область (87)</option><option value="zakarpattia">Закарпатська область (71)</option><option value="chernivtsi">Чернівецька область (68)</option><option value="khmelnytskyi">Хмельницька область (158)</option><option value="kyiv">м. Київ (6)</option><option value="kyivska">Київська область (162)</option><option value="cherkasy">Черкаська область (69)</option><option value="vinnytsia">Вінницька область (95)</option><option value="poltava">Полтавська область (100)</option><option value="kirovohrad">Кіровоградська область (128)</option><option value="zhytomyr">Житомирська область (104)</option><option value="chernihiv">Чернігівська область (59)</option><option value="sumy">Сумська область (61)</option><option value="mykolaiv">Миколаївська область (52)</option><option value="odesa">Одеська область (59)</option><option value="kharkiv">Харківська область (136)</option><option value="dnipro">Дніпропетровська область (136)</option><option value="zaporizhzhia">Запорізька область (57)</option><option value="donetsk">Донецька область (26)</option><option value="luhansk">Луганська область (21)</option><option value="kherson">Херсонська область (23)</option><option value="crimea">АР Крим (34)</option><option value="sevastopol">м. Севастополь (10)</option></select>
 <input id="q" type="search" placeholder="Пошук: назва, село, область (усі слова)" aria-label="Пошук"></div>
 <div class="leg"><label><input type="checkbox" class="kf" value="b" checked><span class="dot" style="background:var(--bn)"></span>Водойма BOUNTY (<span data-c="b"></span>)</label>
 <label><input type="checkbox" class="kf" value="d" checked><span class="dot" style="background:var(--dark)"></span>З даними з сайту (<span data-c="d"></span>)</label>
 <label><input type="checkbox" class="kf" value="g" checked><span class="dot" style="background:var(--grey)"></span>Даних ще немає (<span data-c="g"></span>)</label>
 <label><input type="checkbox" class="kf" value="o" checked><span class="dot" style="background:var(--occ)"></span>Окупована територія (<span data-c="o"></span>)</label></div>
+<div class="flt"><label><input type="checkbox" class="ft" id="f-alt">Є альтанки</label>
+<label><input type="checkbox" class="ft" id="f-dom">Є будиночки або номери</label>
+<label>Улов: <select class="ft" id="f-cat"><option value="">будь-які правила</option><option value="r">тільки «спіймав — відпусти»</option><option value="k">рибу можна забрати</option></select></label></div>
+<p class="fnote">Ці фільтри показують лише водойми, де це прямо написано на їхньому сайті. Таких даних поки мало: відпочинок — 134, правила вилову — 82. Інші водойми фільтр ховає, хоч там це теж може бути.</p>
 <div id="map" role="application" aria-label="Карта водойм"><p style="padding:1rem">Завантаження карти…</p></div>
 <p class="cnt" id="cnt"></p>
 <ul id="list"></ul><button class="more" id="more" hidden></button>
-<p class="src">Підкладка карти: © учасники OpenStreetMap. Точки населених пунктів знайдено через Nominatim. Водойм без точки: <b>65</b> (є в списку, на карті немає).</p>
+<p class="src">Підкладка карти: © учасники OpenStreetMap. Точки населених пунктів знайдено через Nominatim. Водойм без точки: <b>246</b> (є в списку, на карті немає).</p>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-<script data-data="mapa-ua-data.json?v=8a8870560f">
+<script data-data="mapa-ua-data.json?v=831720bbce">
 (function(){
 var SRC=document.currentScript.getAttribute('data-data');
 fetch(SRC).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(D){var W=D.w;
@@ -55,15 +62,24 @@ var COL={b:'#e0661f',d:'#1d1b1b',g:'#8a8583',o:'#7a3b8f'},LAB={b:'Водойма
 var $=function(i){return document.getElementById(i)},list=$('list'),more=$('more'),STEP=30,limit=STEP,sel=null,map,mk={};
 function norm(t){t=String(t||'').toLowerCase().replace(/[’ʼ'`’ʼ]/g,'').replace(/[^a-z0-9а-яіїєґё]+/g,' ');return ' '+t.trim().replace(/\s+/g,' ')+' '}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var CAT={r:'уся риба відпускається («спіймав — відпусти»)',k:'рибу можна забрати (умови — на сайті водойми)'};
+function src(u){return /^https?:\/\//.test(u)?' <a target="_blank" rel="nofollow noopener" href="'+esc(u)+'">джерело</a>':''}
+function ff(w){var f=w.ff,h='';if(!f)return h;
+ if(f.fam)h+='<p class="ff"><b>Відпочинок:</b> '+esc(f.fam.join(', '))+'.'+f.fq.map(function(q){return '<br><q>'+esc(q[0])+'</q>'+src(q[1])}).join('')+'</p>';
+ if(f.cat)h+='<p class="ff"><b>Улов:</b> '+CAT[f.cat]+'.<br><q>'+esc(f.cq)+'</q>'+src(f.cu)+'</p>';return h}
 W.forEach(function(w){w.q=norm(w.n+' '+(w.a||'')+' '+w.pl+' '+w.on)});
 document.querySelectorAll('[data-c]').forEach(function(e){e.textContent=W.filter(function(w){return w.k===e.getAttribute('data-c')}).length});
 function vis(w){var o=$('ob').value;if(o!=='all'&&w.o!==o)return false;
  var on=[].filter.call(document.querySelectorAll('.kf'),function(c){return c.checked}).map(function(c){return c.value});if(on.indexOf(w.k)<0)return false;
+ var f=w.ff||{},fam=f.fam||[],cat=$('f-cat').value;
+ if($('f-alt').checked&&fam.indexOf('альтанки')<0)return false;
+ if($('f-dom').checked&&fam.indexOf('будиночки')<0&&fam.indexOf('номери')<0)return false;
+ if(cat&&f.cat!==cat)return false;
  var q=norm($('q').value).trim();if(q){var ok=true;q.split(' ').forEach(function(x){if(x&&w.q.indexOf(x)<0)ok=false});if(!ok)return false}return true}
 function li(w){var e=document.createElement('li');e.id='w-'+w.id;e.className='k-'+w.k+(sel===w.id?' sel':'');
  var h='<div><span class="nm">'+esc(w.n)+'</span><span class="tag '+w.k+'">'+LAB[w.k]+'</span></div><div class="pl">'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+(w.la?(w.ex?'':' · точка приблизна'):' · точки на карті немає')+'</div>';
  if(w.k==='o')h+='<p class="muted">'+esc(D.occ)+'</p>';
- else{ if(w.k==='g')h+='<p class="muted">Власного сайту з умовами не знайдено, даних поки немає.</p>';
+ else{ h+=ff(w);if(w.k==='g'&&!w.ff)h+='<p class="muted">Власного сайту з умовами не знайдено, даних поки немає.</p>';
   if(w.fr)h+='<p class="fr">'+esc(D.front)+'</p>';
   if(w.c)h+='<details><summary>Умови з сайту водойми</summary>'+w.c+'</details>'}
  if(w.la)h+='<div class="row"><button type="button" data-show="'+w.id+'">Показати на карті</button></div>';
@@ -79,12 +95,13 @@ function fit(){var v=W.filter(function(w){return vis(w)&&w.la});if(!v.length){ma
  if(v.length===1){map.setView([v[0].la,v[0].lo],10);return}map.fitBounds(L.latLngBounds(v.map(function(w){return[w.la,w.lo]})).pad(.12))}
 function pop(w){if(w.k==='o')return '<b>'+esc(w.n)+'</b><br>'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+'<br>'+esc(D.occ);
  var s='<b>'+esc(w.n)+'</b><br>'+esc(w.on)+(w.pl?' · '+esc(w.pl):'')+'<br><i>'+LAB[w.k]+'</i>';
- if(w.fr)s+='<br>'+esc(D.front);if(w.k==='g')s+='<br>Даних із власного сайту ще немає.';
+ if(w.fr)s+='<br>'+esc(D.front);if(w.ff&&w.ff.fam)s+='<br>Відпочинок: '+esc(w.ff.fam.join(', '));if(w.ff&&w.ff.cat)s+='<br>Улов: '+(w.ff.cat==='r'?'відпускається':'можна забрати');
+ if(w.k==='g'&&!w.ff)s+='<br>Даних із власного сайту ще немає.';
  if(!w.ex)s+='<br><i>Точка приблизна (центр населеного пункту)</i>';
  s+='<br><a href="#w-'+w.id+'" data-open="'+w.id+'">Показати в списку</a>';
  s+=' · <a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+w.la+','+w.lo+'">Дорога</a>';return s}
 function pick(id,pan){sel=id;var w=W.filter(function(x){return x.id===id})[0];if(!w)return;
- if(!vis(w)){$('ob').value='all';$('q').value='';document.querySelectorAll('.kf').forEach(function(c){c.checked=true})}
+ if(!vis(w)){$('ob').value='all';$('q').value='';document.querySelectorAll('.kf').forEach(function(c){c.checked=true});$('f-alt').checked=false;$('f-dom').checked=false;$('f-cat').value=''}
  var idx=W.filter(vis).indexOf(w);if(idx>=limit)limit=idx+1;render();
  var e=$('w-'+id);if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'});
  if(pan&&map&&mk[id]){map.setView(mk[id].getLatLng(),Math.max(map.getZoom(),11));mk[id].openPopup()}}
@@ -99,7 +116,7 @@ function init(){map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5,minZoom:5,max
  fit();render()}
 function refit(){limit=STEP;render();if(map)fit()}
 $('ob').addEventListener('change',function(){sel=null;refit()});$('q').addEventListener('input',function(){refit()});
-document.querySelectorAll('.kf').forEach(function(c){c.addEventListener('change',refit)});
+document.querySelectorAll('.kf,.ft').forEach(function(c){c.addEventListener('change',refit)});
 more.addEventListener('click',function(){limit+=STEP;render()});
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-show]');if(b){pick(b.getAttribute('data-show'),true);$('map').scrollIntoView({block:'start'});return}
  var a=e.target.closest&&e.target.closest('[data-open]');if(a){e.preventDefault();pick(a.getAttribute('data-open'),false)}});
